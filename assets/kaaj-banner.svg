@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16376B"/>
+      <stop offset="0.5" stop-color="#2459A5"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.88" cy="0.12" r="0.65">
+      <stop offset="0" stop-color="#7DD3FC" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#7DD3FC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#FFFFFF" fill-opacity="0.10"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="340" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="24" fill="url(#glow)"/>
+  <rect x="900" y="0" width="380" height="340" rx="24" fill="url(#dots)"/>
+
+  <!-- soft decorative circles -->
+  <circle cx="1180" cy="290" r="130" fill="#FFFFFF" fill-opacity="0.05"/>
+  <circle cx="1075" cy="46" r="72" fill="#FFFFFF" fill-opacity="0.06"/>
+
+  <!-- verified seal, top right -->
+  <g transform="translate(1110 120)">
+    <circle r="46" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2"/>
+    <circle r="32" fill="#16A34A"/>
+    <path d="M-14 1 L-4 11 L15 -10" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- logo: the Kaaj briefcase -->
+  <g transform="translate(72 96) scale(2.4)">
+    <rect x="6" y="18" width="52" height="38" rx="9" fill="#FFFFFF"/>
+    <path d="M23 18v-4a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v4" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+    <rect x="27" y="32" width="10" height="7" rx="2" fill="#2459A5"/>
+  </g>
+
+  <text x="262" y="78" font-size="15" font-weight="700" fill="#BFDBFE" letter-spacing="3">CSE471 · GROUP 08 · BRAC UNIVERSITY</text>
+
+  <text x="260" y="152" font-size="64" font-weight="800" fill="#FFFFFF"
+        font-family="'Noto Sans Bengali', 'Nirmala UI', Vrinda, 'Hind Siliguri', Inter, 'Segoe UI', sans-serif">কাজ <tspan font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">· Kaaj – The Job</tspan></text>
+  <text x="262" y="198" font-size="24" fill="#DBEAFE">A Bangla-first job platform for blue-collar workers in Bangladesh</text>
+
+  <!-- chips -->
+  <g font-size="17" font-weight="600">
+    <rect x="262" y="234" width="262" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="393" y="260" fill="#FFFFFF" text-anchor="middle">Spring Boot 4.1 · Java 25</text>
+    <rect x="538" y="234" width="226" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="651" y="260" fill="#FFFFFF" text-anchor="middle">React 19 · TypeScript</text>
+    <rect x="778" y="234" width="214" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="885" y="260" fill="#FFFFFF" text-anchor="middle">AI document checks</text>
+    <rect x="1006" y="234" width="176" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="1094" y="260" fill="#FFFFFF" text-anchor="middle">বাংলা + English</text>
+  </g>
+</svg>
