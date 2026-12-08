@@ -1,1 +1,2 @@
-﻿build/
+# Build output (Spring Modulith writes javadoc.json here when tests run)
+build/
