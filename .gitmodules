@@ -1,0 +1,9 @@
+[submodule "Kaaj"]
+	path = Kaaj
+	url = https://github.com/Aliimran402/Kaaj.git
+[submodule "Kaaj-Submissions/kaaj-android"]
+	path = Kaaj-Submissions/kaaj-android
+	url = https://github.com/ahsanauddry027/kaaj-the-job-android-50-percent.git
+[submodule "Kaaj-The-Job-Web-and-Mobile-App"]
+	path = Kaaj-The-Job-Web-and-Mobile-App
+	url = https://github.com/ahsanauddry027/Kaaj-The-Job-Web-and-Mobile-App.git

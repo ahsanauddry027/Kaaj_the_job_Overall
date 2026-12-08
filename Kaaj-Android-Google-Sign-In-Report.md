@@ -79,7 +79,7 @@ The endpoint sequence and validation rules come from the backend source. The liv
 Run these in one PowerShell window and leave it open. If Kaaj is already serving the mobile API on port `8081`, proceed directly to reconnecting the phone.
 
 ```powershell
-Set-Location 'C:\Users\UseR\Desktop\Kaaj the Job\Kaaj'
+Set-Location "$env:USERPROFILE\Desktop\Kaaj the Job\Kaaj"
 docker desktop start
 docker compose up -d db
 docker compose exec -T db pg_isready -U kaaj -d kaaj
