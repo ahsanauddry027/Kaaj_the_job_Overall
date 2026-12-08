@@ -8,14 +8,14 @@ The missing **Continue with Google** button came from the APK installed on the p
 
 | Component | Configuration used in the test |
 | --- | --- |
-| Windows backend | Team checkout at `C:\Users\Raven\Desktop\Kaaj the Job\Kaaj`. Branch `main`, commit `c671572`, the merge of PR #8. The checkout matched `origin/main`. |
-| Java and Spring Boot | JDK 25. The running Spring Boot process used Java 25.0.4.1, the `dev` profile and port `8081`. |
+| Windows backend | Team checkout at `C:\Users\UseR\Desktop\Kaaj the Job\Kaaj`. Branch `feat/gmail-verification-google-signin` at `f95732f`, the PR #8 branch. Its code is identical to `c671572`, the merge of PR #8 on `main`. |
+| Java and Spring Boot | JDK 25. The running Spring Boot process used JDK 25.0.5.0.3, the `dev` profile and port `8081`. |
 | Database | Docker Desktop and Docker Compose. PostgreSQL service `db`, container `kaaj-db-1`, existing volume `kaaj_dbdata`, laptop port `5433` mapped to container port `5432`. |
-| Android app | `C:\Users\Raven\Downloads\Kaaj-Android-debug.apk`, package `app.kaaj.android`. Android SDK Platform Tools provided ADB. Build Tools `36.0.0` provided `aapt` and `apksigner`. |
+| Android app | `C:\Users\UseR\Downloads\Kaaj-Android-debug.apk`, package `app.kaaj.android`. Android SDK Platform Tools provided ADB. Build Tools `36.0.0` provided `aapt` and `apksigner`. |
 | Phone connection | USB debugging authorized. Kaaj’s saved **Server address** was `http://127.0.0.1:8081`. ADB reverse connected that phone port to laptop port `8081`. |
 | Google OAuth | Project `agile-earth-512004-f6`. The backend used the **Web** OAuth client as the expected token audience. The Android client belongs to the same project and identifies the package and signing certificate. |
 
-The team backend and standalone Android source are separate checkouts. The standalone checkout found on this laptop was `Kaaj-Submissions\kaaj-android` at `7eedf64`. The successful test used the supplied binary. We did not establish which Android source commit produced it. [Team backend PR #8](https://github.com/Aliimran402/Kaaj/pull/8) · [Standalone Android repository found on the laptop](https://github.com/ahsanauddry027/kaaj-the-job-android-50-percent)
+The team backend and standalone Android source are separate checkouts. The standalone checkout found on this laptop was `Kaaj-Submissions\kaaj-android` at `7eedf64`. The supplied APK is byte-identical to `android\app\build\outputs\apk\debug\app-debug.apk` in that checkout. It was built at 00:24 on 8 December from uncommitted changes on top of `7eedf64`. Those changes were later committed as `df60be8` on branch `feat/gmail-verification-google-signin`. [Team backend PR #8](https://github.com/Aliimran402/Kaaj/pull/8) · [Standalone Android repository found on the laptop](https://github.com/ahsanauddry027/kaaj-the-job-android-50-percent)
 
 ## What we did and what the checks showed
 
@@ -79,7 +79,7 @@ The endpoint sequence and validation rules come from the backend source. The liv
 Run these in one PowerShell window and leave it open. If Kaaj is already serving the mobile API on port `8081`, proceed directly to reconnecting the phone.
 
 ```powershell
-Set-Location 'C:\Users\Raven\Desktop\Kaaj the Job\Kaaj'
+Set-Location 'C:\Users\UseR\Desktop\Kaaj the Job\Kaaj'
 docker desktop start
 docker compose up -d db
 docker compose exec -T db pg_isready -U kaaj -d kaaj
@@ -131,7 +131,7 @@ After verifying the artifact, the update command is `& $adb -s $serial install -
 | Kaaj opens but says it cannot reach the server | Confirm Spring’s actual port, check `reverse --list`, and run the phone-originated HTTP check above. Then check the address saved **inside Kaaj**. Reinstalling cleared that setting during this test. |
 | The phone probe returns no status | A first probe produced no readable HTTP status on this OPPO. The command above kept the input open briefly and returned **204** on the same USB mapping. |
 | Login works by email but there is no Google button | Check which APK is installed. The old APK had the same package name as the new one. Reconfiguring OAuth on the backend cannot add a missing control to that build. |
-| Google’s chooser opens but reports a client configuration error | Compare the installed APK’s certificate SHA-1 and package with the Android OAuth client in project `agile-earth-512004-f6`. Check that the backend’s challenge returns the Web client ID from that project. A future build signed with the laptop’s different debug key needs a matching Android registration for native Google sign-in. |
+| Google’s chooser opens but reports a client configuration error | Compare the installed APK’s certificate SHA-1 and package with the Android OAuth client in project `agile-earth-512004-f6`. Check that the backend’s challenge returns the Web client ID from that project. This laptop’s debug key (`%USERPROFILE%\.android\debug.keystore`) has the working SHA-1 `F1:D9:48:87…`, so its debug builds match. A build signed with any other key, such as the old `F2:D9:9B…` installation, needs its own Android client registration. |
 | Google completes account selection but Kaaj returns to login | Check whether the mobile challenge and token exchange succeeded, whether the session cookie was retained, and whether a first-time user selected a role. Use HTTP status or the app’s error message for diagnosis. Keep tokens, cookies, email addresses and credential values out of shared logs. |
 
 At the last check, PostgreSQL and the `dev` backend were healthy, the USB mapping was active, and the verified APK had an authenticated Employer session. The setup did not require a new APK build, a Google Cloud change, or a GitHub push.
